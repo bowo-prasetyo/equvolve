@@ -20,3 +20,16 @@ for (const [tag, src] of external) {
     assert.match(tag, /\bcrossorigin="anonymous"/, 'crossorigin="anonymous", which integrity checks need');
   });
 }
+
+// The link card: og:image points at the social preview on GitHub Pages,
+// and that file is in the repository at the size the tags declare.
+test('index.html links its social preview image, which exists at 1280 x 640', () => {
+  const meta = (prop) => (html.match(new RegExp(`<meta property="${prop}" content="([^"]+)"`)) || [])[1];
+  const url = meta('og:image');
+  assert.equal(url, 'https://bowo-prasetyo.github.io/equvolve/assets/social-preview.png');
+  const png = fs.readFileSync(path.join(__dirname, '..', 'assets', 'social-preview.png'));
+  assert.equal(png.toString('ascii', 1, 4), 'PNG');
+  assert.equal(png.readUInt32BE(16), Number(meta('og:image:width')));
+  assert.equal(png.readUInt32BE(20), Number(meta('og:image:height')));
+  assert.ok(png.length < 1024 * 1024, 'under the 1 MB GitHub allows');
+});

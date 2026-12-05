@@ -407,7 +407,8 @@ For how the engine, UI and tests fit together, see the [developer guide](docs/DE
 | `style.css`     | Styles, with light and dark colour tokens                                                     |
 | `test/`         | Headless Node tests (`node:test`); `helpers.js` loads `worker.js` in a simulated Web Worker. `test/ui/` holds the browser tests |
 | `bench/`        | `npm run bench`: how often the engine reaches R² ≥ 0.999 on six targets                       |
-| `assets/`       | Logo: `logo-mark.svg` (the icon), and `logo-on-dark.svg` / `logo-on-light.svg` (icon with the EquVolve wordmark) |
+| `assets/`       | Logo: `logo-mark.svg` (the icon), and `logo-on-dark.svg` / `logo-on-light.svg` (icon with the EquVolve wordmark); `social-preview.png`, the card shown for links to the repository and the live demo |
+| `scripts/`      | `npm run social-preview`: rebuilds the social preview image |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser and home-screen icons |
 | `CHANGELOG.md`  | What each release contains |
 | `docs/`         | [Developer guide](docs/DEVELOPMENT.md): architecture, worker messages, data formats; [translation guide](docs/TRANSLATING.md) |

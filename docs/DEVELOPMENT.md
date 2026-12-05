@@ -218,3 +218,11 @@ The README's sections up to **How it works** are the user guide, and the About p
 ## Benchmark
 
 `npm run bench` (`bench/benchmark.js`) runs six targets with the app's default settings through the same worker harness, and prints a Markdown table. Arguments: `node bench/benchmark.js [runsPerTarget=20] [targetIndex]`. A full run takes about 15 minutes. When you change the engine, rerun it and update the [Example results](../README.md#example-results) table. A difference of a few runs out of 20 is within noise.
+
+## Social preview
+
+`assets/social-preview.png` (1280 × 640) is the card GitHub, chat apps and social sites show for a link to the repository, and, through the `og:image` tag in `index.html`, for a link to the live demo. It uses the logo and the brand colours: the dark background `#111111`, amber `#f0a030` for operators and the fitted curve, and cyan `#00b7c7` for variables and data points.
+
+`npm run social-preview` (`scripts/social-preview.js`) builds `assets/social-preview.svg` and renders it to the PNG with Playwright. To change the card, edit the script, not the SVG, and rerun it. The text uses Arial (or Liberation Sans) and JetBrains Mono (or DejaVu Sans Mono), so render it where those fonts are installed.
+
+GitHub has no API for the repository's social preview: after the PNG changes on `main`, upload it in the repository's **Settings → General → Social preview**.
