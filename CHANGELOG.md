@@ -2,6 +2,12 @@
 
 All notable changes to EquVolve are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **A social preview card** (`assets/social-preview.png`) for links to the repository, and Open Graph tags so links to the live demo show the same card. `npm run social-preview` rebuilds it.
+
 ## [1.0.0] - 2026-11-07
 
 The first release. EquVolve finds a formula that fits your data with genetic programming, and lets you watch it happen, in the browser: nothing to install, no server, and your data never leaves your computer.
@@ -67,4 +73,5 @@ EquVolve began as *genetic-programming*. If you used it before:
 - **Next steps:** several input variables, replay, faster runs, and the constant optimisation experiment ([#3](https://github.com/bowo-prasetyo/equvolve/pull/3)).
 - **EquVolve:** the new name, logo and light theme; a developer guide; browser tests; usability passes on the run loop, results, restore and CSV upload; European CSV files; and translation into Indonesian and Japanese (#4 to #27).
 
+[Unreleased]: https://github.com/bowo-prasetyo/equvolve/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/bowo-prasetyo/equvolve/releases/tag/v1.0.0
