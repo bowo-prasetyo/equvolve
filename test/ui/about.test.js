@@ -114,3 +114,11 @@ function inViewport(el) {
   const r = el.getBoundingClientRect();
   return r.bottom > 0 && r.top < window.innerHeight;
 }
+
+test('below the README, the About page links to Instruments, the page of all the apps', async (t) => {
+  const page = await openAbout(t);
+  await waitForReadme(page);
+  const link = page.locator('.about .instruments').getByRole('link', { name: 'Instruments, all apps by Bowo Prasetyo' });
+  assert.equal(await link.getAttribute('href'), 'https://bowo-prasetyo.github.io/projects/');
+  assert.equal(await link.locator('svg').getAttribute('aria-hidden'), 'true');
+});

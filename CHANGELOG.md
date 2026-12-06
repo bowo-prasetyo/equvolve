@@ -7,6 +7,7 @@ All notable changes to EquVolve are recorded here. The format follows [Keep a Ch
 ### Added
 
 - **A social preview card** (`assets/social-preview.png`) for links to the repository, and Open Graph tags so links to the live demo show the same card. `npm run social-preview` rebuilds it.
+- **A link to Instruments**, the page of all Bowo Prasetyo's apps, at the bottom of the About page, in every language.
 
 ## [1.0.0] - 2026-11-07
 
