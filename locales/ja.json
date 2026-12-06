@@ -198,6 +198,7 @@
 
   "about.loading": "README を読み込んでいます…",
   "about.failed": "README を読み込めませんでした",
+  "about.instruments": "{name}：Bowo Prasetyo のアプリ一覧",
 
   "validation.populationSize": "個体数は 2 以上の整数にしてください。",
   "validation.maxGenerations": "最大世代数は 1 以上の整数にしてください。",

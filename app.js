@@ -2137,12 +2137,18 @@ function headingSlug(text, used) {
   return slug;
 }
 
+// Instruments, the page that lists all of Bowo Prasetyo's apps. The About
+// page links to it below the README. A plain link, with no tracking or
+// language parameters (the page is in English only).
+const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
+
 const About = {
 
   data() {
     return {
       state: 'loading', // loading | failed | ready
-      readme: ''
+      readme: '',
+      instrumentsUrl: INSTRUMENTS_URL
     };
   },
 
@@ -2223,6 +2229,9 @@ const About = {
   template: `
     <div class="container about">
       <div ref="content" v-html="content" @click="followInPageLink"></div>
+      <p class="instruments">
+        <a :href="instrumentsUrl"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>{{ $t('about.instruments', { name: 'Instruments' }) }}</a>
+      </p>
     </div>
   `
 };

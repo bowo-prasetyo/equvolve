@@ -198,6 +198,7 @@
 
   "about.loading": "Memuat README …",
   "about.failed": "Gagal memuat README",
+  "about.instruments": "{name}, semua aplikasi Bowo Prasetyo",
 
   "validation.populationSize": "Ukuran Populasi harus bilangan bulat, sedikitnya 2.",
   "validation.maxGenerations": "Generasi Maks harus bilangan bulat, sedikitnya 1.",
