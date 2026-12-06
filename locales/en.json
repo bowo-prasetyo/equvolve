@@ -198,6 +198,7 @@
 
   "about.loading": "Loading README.md …",
   "about.failed": "Failed to load README.md",
+  "about.instruments": "{name}, all apps by Bowo Prasetyo",
 
   "validation.populationSize": "Population Size must be a whole number of at least 2.",
   "validation.maxGenerations": "Max Generations must be a whole number of at least 1.",

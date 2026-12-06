@@ -711,6 +711,22 @@ svg.tree text {
   line-height: 1.5;
 }
 
+.about .instruments {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border);
+}
+
+.about .instruments a {
+  white-space: nowrap;
+}
+
+.instruments-mark {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 0.3em;
+}
+
 .about pre {
   overflow-x: auto;
   background: var(--code-bg);
