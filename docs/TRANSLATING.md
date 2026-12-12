@@ -87,6 +87,13 @@ No other markup is allowed; the tests reject it.
 3. Serve the folder (`python3 -m http.server 8000`) and open `http://localhost:8000/?lang=<code>#/`. Without `?lang=`, the app follows the browser's language.
 4. Run `npm test`. It checks that every message is valid, keeps the English placeholders and markup, and that the translation is complete. It also lists every message that is still identical to English: if one is right as it is (in Indonesian, "1. Data" and "Target R²" are), add its key to `SAME_AS_ENGLISH` in `test/locales.test.js`.
 5. Add the language to the menu's tests in `test/ui/language.test.js` if it needs anything special, such as right-to-left layout.
+6. Run `npm run pages` to make the language's own page (`<code>/index.html`), which search engines index, and commit it. Add the language to `LANGUAGES` in `test/pages.test.js`.
+
+## What search engines show
+
+The `meta.*` messages are what a search result and a link preview show for the language's page: `meta.title` is the title (keep it under about 60 characters, or 30 in Japanese, Chinese and Korean, or it is cut off), `meta.description` the text below it, and `meta.imageAlt` the description of the preview image. Write them with the words people in your language search for, not a word-for-word translation of the English: for example "regresi simbolik" and "pemrograman genetik" in Indonesian, 「記号回帰」 and 「遺伝的プログラミング」 in Japanese. `intro.*` is the short introduction crawlers and visitors without JavaScript see.
+
+After changing any of them, run `npm run pages` and commit the pages it writes.
 
 ## Translating the README
 

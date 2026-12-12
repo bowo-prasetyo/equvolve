@@ -8,7 +8,8 @@
     "test": "node --test test/*.test.js",
     "test:ui": "node --test --test-concurrency=1 test/ui/*.test.js",
     "bench": "node bench/benchmark.js",
-    "social-preview": "node scripts/social-preview.js"
+    "social-preview": "node scripts/social-preview.js",
+    "pages": "node scripts/build-pages.js"
   },
   "devDependencies": {
     "playwright": "1.63.0"

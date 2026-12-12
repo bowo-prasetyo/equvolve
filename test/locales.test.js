@@ -10,7 +10,7 @@ const I18n = require('../i18n.js');
 
 const ROOT = path.join(__dirname, '..');
 const LOCALES_DIR = path.join(ROOT, 'locales');
-const SOURCES = ['app.js', 'shared.js', 'index.html'];
+const SOURCES = ['app.js', 'shared.js', 'index.html', 'scripts/build-pages.js'];
 
 const en = require('../locales/en.json');
 

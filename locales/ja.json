@@ -12,6 +12,12 @@
 
   "header.tagline": "データを説明する数式を、ブラウザーの中だけでリアルタイムに進化させます。",
 
+  "meta.title": "EquVolve：ブラウザーで記号回帰（遺伝的プログラミング）",
+  "meta.description": "数式が進化する様子を見てみましょう。遺伝的プログラミングによる記号回帰を、ブラウザーだけで。インストールもサーバーも不要です。",
+  "meta.imageAlt": "EquVolve のロゴと「Watch equations evolve」の文字。琥珀色の曲線が水色のデータ点に当てはまっているグラフ",
+  "intro.noscript": "EquVolve はブラウザーの中で動き、JavaScript が必要です。JavaScript を有効にしてご利用ください。",
+  "intro.languages": "ほかの言語：",
+
   "restore.title": "前回の続きから再開しますか？",
   "restore.body": "前回の実行はこのブラウザーに保存されています：{summary}。結果とともに、一時停止した状態で復元されます。",
   "restore.restore": "実行を復元",

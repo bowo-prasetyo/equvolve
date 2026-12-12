@@ -31,6 +31,39 @@
   const DEFAULT_LOCALE = 'en';
   const STORAGE_KEY = 'equvolve-language';
 
+  // The folder the app is served from, such as
+  // https://bowo-prasetyo.github.io/equvolve/: where this file is. Each
+  // language also has a page of its own one folder down (en/, id/, ja/,
+  // made by scripts/build-pages.js), so files the app loads are found
+  // from here, not from the page's address.
+  const appRoot = (() => {
+    const script = typeof document !== 'undefined' && document.currentScript;
+    return script && script.src ? new URL('.', script.src).href : '';
+  })();
+
+  // A URL for a file of the app, such as 'worker.js'.
+  function appUrl(file) {
+    return appRoot ? new URL(file, appRoot).href : file;
+  }
+
+  // The languages that have a page of their own: every one but the test
+  // languages.
+  function pageLocales() {
+    return Object.keys(LOCALES).filter(code => !LOCALES[code].pseudo);
+  }
+
+  // The address of a language's page, or null for a test language.
+  function pageUrl(locale) {
+    return pageLocales().includes(locale) ? appUrl(`${locale}/`) : null;
+  }
+
+  // The language of the page being shown (from <html data-page-locale>),
+  // or null on the main page, which has no language of its own.
+  function pageLocale() {
+    const html = typeof document !== 'undefined' && document.documentElement;
+    return (html && html.dataset && html.dataset.pageLocale) || null;
+  }
+
   // Languages written right to left, by primary subtag, for <html dir>.
   const RTL = new Set(['ar', 'fa', 'he', 'ur', 'ps', 'dv', 'yi']);
 
@@ -422,10 +455,13 @@
   }
 
   // The language to show: ?lang= in the address (for trying a language,
-  // or a translator checking their work), then the choice stored in
-  // this browser, then the browser's preferred languages, then English.
-  function negotiate({ query, stored, languages = [] } = {}) {
+  // or a translator checking their work), then the language of the page
+  // (/ja/ is always Japanese, so search engines can index each
+  // language), then the choice stored in this browser, then the
+  // browser's preferred languages, then English.
+  function negotiate({ query, page, stored, languages = [] } = {}) {
     return match(query, { allowPseudo: true }) ||
+      match(page) ||
       match(stored, { allowPseudo: true }) ||
       languages.map(l => match(l)).find(Boolean) ||
       DEFAULT_LOCALE;
@@ -445,7 +481,7 @@
   }
 
   async function fetchCatalog(locale) {
-    const response = await fetch(`locales/${locale}.json`);
+    const response = await fetch(appUrl(`locales/${locale}.json`));
     if (!response.ok) throw new Error(`HTTP ${response.status} for locales/${locale}.json`);
     return response.json();
   }
@@ -512,7 +548,7 @@
     const query = root.location ? new URLSearchParams(root.location.search).get('lang') : null;
     const languages = root.navigator ? (root.navigator.languages || [root.navigator.language]) : [];
 
-    return negotiate({ query, stored, languages });
+    return negotiate({ query, page: pageLocale(), stored, languages });
   }
 
   const I18n = {
@@ -532,6 +568,10 @@
     pseudoCatalog,
     negotiate,
     preferredLocale,
+    appUrl,
+    pageLocales,
+    pageUrl,
+    pageLocale,
     choices,
     remember,
     observe,

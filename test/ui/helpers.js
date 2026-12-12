@@ -144,12 +144,12 @@ async function openTab(page, url) {
 
 async function gotoApp(page, url = server.url) {
   await page.goto(url);
-  await page.locator('.page-header').waitFor();
+  await page.locator('#app .page-header').waitFor();
 }
 
 async function reload(page) {
   await page.reload();
-  await page.locator('.page-header').waitFor();
+  await page.locator('#app .page-header').waitFor();
 }
 
 // The checkpoint stored in IndexedDB, or null. Never creates or upgrades
