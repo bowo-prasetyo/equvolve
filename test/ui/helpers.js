@@ -62,6 +62,8 @@ const appUrl = () => server.url;
 //   'fail' to make every clipboard write fail (as when it is blocked)
 // options.storage: 'missing' (no window.indexedDB) or 'failing'
 //   (indexedDB.open throws), as in some private modes or sandboxed frames
+// options.pageScript: source of a classic script put into index.html
+//   ahead of the app's own scripts, as a browser extension can inject one
 //
 // Every dialog's message is recorded in page.dialogs, and every console
 // error in page.consoleErrors. Uncaught page errors fail the test.
@@ -91,6 +93,15 @@ async function openApp(t, options = {}) {
   }
 
   await context.route(README_URLS, options.readme || serveLocalReadme);
+
+  if (options.pageScript) {
+    await context.route(`${server.url}`, async (route) => {
+      const response = await route.fetch();
+      const html = (await response.text())
+        .replace('<script src="i18n.js">', `<script>${options.pageScript}</script><script src="i18n.js">`);
+      await route.fulfill({ response, body: html });
+    });
+  }
 
   const page = await context.newPage();
   const errors = [];

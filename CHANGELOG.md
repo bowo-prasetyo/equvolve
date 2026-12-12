@@ -9,6 +9,10 @@ All notable changes to EquVolve are recorded here. The format follows [Keep a Ch
 - **A social preview card** (`assets/social-preview.png`) for links to the repository, and Open Graph tags so links to the live demo show the same card. `npm run social-preview` rebuilds it.
 - **A link to Instruments**, the page of all Bowo Prasetyo's apps, at the bottom of the About page, in every language.
 
+### Fixed
+
+- **The page no longer stays as raw `{{ }}` templates** when a browser extension (some crypto wallets, for example) adds its own global `t` to the page. The browser refused all of `app.js` with "Identifier 't' has already been declared"; its names now stay out of the page's global scope.
+
 ## [1.0.0] - 2026-11-07
 
 The first release. EquVolve finds a formula that fits your data with genetic programming, and lets you watch it happen, in the browser: nothing to install, no server, and your data never leaves your computer.
