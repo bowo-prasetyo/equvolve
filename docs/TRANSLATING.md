@@ -42,7 +42,7 @@ Write the forms your language needs. Each form starts with a [CLDR plural catego
 
 Polish, for example, needs `one`, `few`, `many` and `other`; Japanese and Indonesian need only `other`. `=0`, `=1`, … match one exact number.
 
-A language without plural forms may drop a plural that only chooses a word, and write the placeholder directly. Indonesian, for example, writes `"{count} baris"` for English's `"{count, plural, one {# row} other {# rows}}"`, and `"baris {lines} ({reason})"` for `"{count, plural, one {line} other {lines}} {lines} ({reason})"`, leaving out `count`, whose value English never shows there. A placeholder whose value is shown must always be kept.
+A language without plural forms may drop a plural that only chooses a word, and write the placeholder directly. Indonesian, for example, writes `"{count} baris"` for English's `"{count, plural, one {# row} other {# rows}}"`. For skipped-row groups it writes `"baris {lines} ({reason})"` in the Indonesian catalogue; Japanese uses a complete label such as `"該当行：{lines}（{reason}）"`. The `{lines}` value is already a localized list (and may include an overflow phrase), so do not add a second row suffix after it. A placeholder whose value is shown must always be kept.
 
 ### Selects
 
@@ -73,6 +73,10 @@ A few messages contain markup. Keep every tag exactly as in English, around the 
 - `<span class="key red">…</span>` and the other `key` colours mark the words that name a line on a chart, in the same colour as the line.
 
 No other markup is allowed; the tests reject it.
+
+### Terminology consistency
+
+Keep technical labels consistent across the setting control, its hint and its validation message. Prefer a clear full term over an abbreviation when space permits. In Indonesian, use `Generasi Maksimum`, `Laju Rekombinasi (Pindah Silang)` and `Kedalaman Maksimum Pohon`; keep `dataset` as the established product term. In Japanese, use `エリート保存率` for the elitism setting and keep tree-depth wording consistent.
 
 ### What not to translate
 
