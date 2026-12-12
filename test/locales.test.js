@@ -170,15 +170,20 @@ test('a language without plural forms may drop a count it does not show, but not
 test('Japanese skipped-row groups use natural wording with and without overflow', () => {
   const group = ja["csv.skipped.group"];
   const more = ja["csv.skipped.more"];
-  const short = I18n.format(group, { lines: [4, 9], reason: '空のセル' }, 'ja');
-  const overflow = I18n.format(group, {
-    lines: [4, 9, I18n.format(more, { count: 2 }, 'ja')],
-    reason: '空のセル'
-  }, 'ja');
+  I18n.setLocale('ja');
+  try {
+    const short = I18n.format(group, { lines: [4, 9], reason: '空のセル' });
+    const overflow = I18n.format(group, {
+      lines: [4, 9, I18n.format(more, { count: 2 })],
+      reason: '空のセル'
+    });
 
-  assert.equal(short, '該当行：4、9（空のセル）');
-  assert.equal(overflow, '該当行：4、9、ほか 2 行（空のセル）');
-  assert.doesNotMatch(overflow, /行目/);
+    assert.equal(short, '該当行：4、9（空のセル）');
+    assert.equal(overflow, '該当行：4、9、ほか 2 行（空のセル）');
+    assert.doesNotMatch(overflow, /行目/);
+  } finally {
+    I18n.setLocale('en');
+  }
 });
 
 test('localized SEO image descriptions and technical labels are translated consistently', () => {
