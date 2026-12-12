@@ -122,3 +122,28 @@ test('below the README, the About page links to Instruments, the page of all the
   assert.equal(await link.getAttribute('href'), 'https://bowo-prasetyo.github.io/projects/');
   assert.equal(await link.locator('svg').getAttribute('aria-hidden'), 'true');
 });
+
+test('the link to Instruments opens it in the interface\'s language, and follows a change of language', async (t) => {
+  const page = await openApp(t);
+  const link = page.locator('.about .instruments a');
+
+  for (const [folder, href] of [
+    ['en/', 'https://bowo-prasetyo.github.io/projects/'],
+    ['id/', 'https://bowo-prasetyo.github.io/projects/id/'],
+    ['ja/', 'https://bowo-prasetyo.github.io/projects/ja/']
+  ]) {
+    await page.goto(`${appUrl()}${folder}#/about`);
+    await link.waitFor();
+    assert.equal(await link.getAttribute('href'), href, folder);
+  }
+
+  // Choosing another language changes it at once, without reloading
+  await page.locator('nav select.language-select').selectOption('id');
+  await page.waitForFunction(() => document.querySelector('.about .instruments a').getAttribute('href').endsWith('/projects/id/'));
+
+  // A test language, which Instruments is not written in, gets the English page
+  await page.goto(`${appUrl()}?lang=en-XA#/about`);
+  await link.waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-XA');
+  assert.equal(await link.getAttribute('href'), 'https://bowo-prasetyo.github.io/projects/');
+});

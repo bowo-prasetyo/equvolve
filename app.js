@@ -2166,19 +2166,30 @@ function resolveReadmeLinks(html) {
   return doc.body.innerHTML;
 }
 
+// Instruments, the page of all Bowo Prasetyo's apps. A plain link, with no
+// tracking or query parameters, to the page in the interface's language:
+// it has an Indonesian and a Japanese version, and any other language
+// (the test languages included) gets the English one.
 const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
+const INSTRUMENTS_FOLDER = { id: 'id/', ja: 'ja/' };
+
+function instrumentsUrl(locale) {
+  return INSTRUMENTS_URL + (INSTRUMENTS_FOLDER[locale] || '');
+}
 
 const About = {
 
   data() {
     return {
       state: 'loading', // loading | failed | ready
-      readme: '',
-      instrumentsUrl: INSTRUMENTS_URL
+      readme: ''
     };
   },
 
   computed: {
+    instrumentsUrl() {
+      return instrumentsUrl(language.code);
+    },
     content() {
       if (this.state === 'ready') return this.readme;
       const text = I18n.escapeHtml(t(this.state === 'failed' ? 'about.failed' : 'about.loading'));
