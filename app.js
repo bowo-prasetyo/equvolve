@@ -3,6 +3,14 @@
 // (both loaded first in index.html). Every word the page shows comes
 // from locales/<language>.json through t() or, for messages with
 // markup, th(); templates use $t and $th.
+//
+// Everything below runs inside one function, so none of its names
+// become page globals. A browser extension that injects its own global
+// `t` (some wallet extensions do) would otherwise stop this file with
+// "Identifier 't' has already been declared" and leave the page as
+// raw {{ }} templates.
+(() => {
+'use strict';
 
 const t = (key, params) => I18n.t(key, params);
 const th = (key, params) => I18n.html(key, params);
@@ -2364,3 +2372,4 @@ I18n.load(I18n.preferredLocale()).then((code) => {
   language.code = code;
   app.mount('#app');
 });
+})();
