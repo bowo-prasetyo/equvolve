@@ -157,7 +157,7 @@ const Home = {
 
     <header class="page-header">
       <h1 class="brand">
-        <img src="assets/logo-mark.svg" alt="" class="brand-mark">
+        <img :src="logoUrl" alt="" class="brand-mark">
         <span translate="no">Equ<span class="brand-accent">Volve</span></span>
       </h1>
       <p class="tagline">
@@ -1155,7 +1155,7 @@ const Home = {
       this.lastCheckpointGeneration = this.generation;
       this.lastSavedBestFitness = this.bestFitness ?? Infinity;
 
-      this.worker = new Worker('worker.js');
+      this.worker = new Worker(I18n.appUrl('worker.js'));
       this.bindWorker();
 
       this.worker.postMessage({
@@ -1317,7 +1317,7 @@ const Home = {
       this.statusMessage = '';
       this.runConfig = config;
 
-      this.worker = new Worker('worker.js');
+      this.worker = new Worker(I18n.appUrl('worker.js'));
       this.bindWorker();
 
       this.worker.postMessage({ type: 'start', config });
@@ -2148,6 +2148,24 @@ function headingSlug(text, used) {
 // Instruments, the page that lists all of Bowo Prasetyo's apps. The About
 // page links to it below the README. A plain link, with no tracking or
 // language parameters (the page is in English only).
+// The README's relative links and images (assets/logo-mark.svg,
+// docs/DEVELOPMENT.md, ...) point at files of the app. Resolve them from
+// the app's folder, so they also work on a language's page (ja/), one
+// folder down.
+function resolveReadmeLinks(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+
+  for (const [selector, attribute] of [['a[href]', 'href'], ['img[src]', 'src']]) {
+    for (const element of doc.body.querySelectorAll(selector)) {
+      const value = element.getAttribute(attribute);
+      if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(value)) continue;
+      element.setAttribute(attribute, I18n.appUrl(value));
+    }
+  }
+
+  return doc.body.innerHTML;
+}
+
 const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
 
 const About = {
@@ -2193,7 +2211,7 @@ const About = {
             throw new Error(`HTTP ${response.status} for ${file}`);
           }
 
-          this.readme = marked.parse(await response.text());
+          this.readme = resolveReadmeLinks(marked.parse(await response.text()));
           this.state = 'ready';
 
           await this.$nextTick();
@@ -2327,9 +2345,17 @@ const app = Vue.createApp({
       await I18n.load(code);
       I18n.remember(I18n.locale);
       language.code = I18n.locale;
+      showPageLanguage();
 
-      if (new URLSearchParams(location.search).has('lang')) {
-        history.replaceState(history.state, '', location.pathname + location.hash);
+      // Move to the language's own page (ja/), keeping the route, so the
+      // address can be shared or bookmarked in this language. A test
+      // language has no page: only a ?lang= is dropped, so a reload
+      // keeps the choice. Nothing reloads either way.
+      const page = I18n.pageUrl(I18n.locale);
+      const path = page ? new URL(page).pathname : location.pathname;
+
+      if (path !== location.pathname || location.search) {
+        history.replaceState(history.state, '', path + location.hash);
       }
 
       window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
@@ -2364,12 +2390,34 @@ app.config.globalProperties.$th = th;
 app.config.globalProperties.$list = (items, type) => I18n.list(items, type);
 app.config.globalProperties.$n = (value, options) => I18n.number(value, options);
 app.config.globalProperties.$text = textOf;
+app.config.globalProperties.logoUrl = I18n.appUrl('assets/logo-mark.svg');
 Object.defineProperty(app.config.globalProperties, '$language', { get: () => language.code });
 
-// The page starts in the language from ?lang=, the stored choice or the
-// browser's languages (see i18n.js); the switcher changes it later.
+// The page's title and description in the language shown. The pages
+// made by scripts/build-pages.js start with them in the page's own
+// language; this keeps them right when the language is changed, or is
+// not the page's (the main page in Japanese, for a Japanese browser).
+function showPageLanguage() {
+  document.title = t('meta.title');
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = t('meta.description');
+}
+
+// The page starts in the language from ?lang=, the page's own language,
+// the stored choice or the browser's languages (see i18n.js); the
+// switcher changes it later.
 I18n.load(I18n.preferredLocale()).then((code) => {
   language.code = code;
+  showPageLanguage();
+
+  // The static introduction for search engines and visitors without
+  // JavaScript (see index.html) gives way to the app. v-cloak comes off
+  // here, not when Vue would take it off (after the components' mounted
+  // hooks): the charts measure their width as they mount, and #app has
+  // none while hidden. Both happen in this task, before the next paint,
+  // so the raw templates never show.
+  document.getElementById('static-intro')?.remove();
+  document.getElementById('app').removeAttribute('v-cloak');
   app.mount('#app');
 });
 })();

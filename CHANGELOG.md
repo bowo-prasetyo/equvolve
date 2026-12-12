@@ -9,6 +9,9 @@ All notable changes to EquVolve are recorded here. The format follows [Keep a Ch
 - **A social preview card** (`assets/social-preview.png`) for links to the repository, and Open Graph tags so links to the live demo show the same card. `npm run social-preview` rebuilds it.
 - **A link to Instruments**, the page of all Bowo Prasetyo's apps, at the bottom of the About page, in every language.
 
+- **A page for each language** that search engines can index: [/en/](https://bowo-prasetyo.github.io/equvolve/en/), [/id/](https://bowo-prasetyo.github.io/equvolve/id/) and [/ja/](https://bowo-prasetyo.github.io/equvolve/ja/), each always in its language, with a title and description written for search in that language, `hreflang` links between them, a canonical address and `og:locale`. The main page stays the default, in the visitor's language. Choosing a language in the menu moves to its page, keeping everything on the page, so a shared link keeps its language. `npm run pages` builds the pages from `index.html`.
+- **A static introduction** for crawlers, link previews and visitors without JavaScript: the name, tagline, description and links to the other languages, instead of raw `{{ }}` templates.
+
 ### Fixed
 
 - **The page no longer stays as raw `{{ }}` templates** when a browser extension (some crypto wallets, for example) adds its own global `t` to the page. The browser refused all of `app.js` with "Identifier 't' has already been declared"; its names now stay out of the page's global scope.

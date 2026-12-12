@@ -88,8 +88,8 @@ test('the saved theme is applied before the app starts, so the page never flashe
   await page.route('**/app.js', (route) => route.abort());
   await page.reload();
 
-  // the page header is rendered by the app, so it is missing
-  assert.equal(await page.locator('.page-header').count(), 0, 'the app should not have started');
+  // the app's page header is missing (the static introduction's is not the app's)
+  assert.equal(await page.locator('#app .page-header').count(), 0, 'the app should not have started');
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'light');
   assert.equal(
     await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
@@ -111,6 +111,6 @@ test('the theme toggle works on the About page too', async (t) => {
   assert.equal((await themeState(page)).background, LIGHT_BG);
 
   await page.getByRole('link', { name: 'Home' }).click();
-  await page.locator('.page-header').waitFor();
+  await page.locator('#app .page-header').waitFor();
   assert.equal(await toggle(page).innerText(), '☀️ Light');
 });

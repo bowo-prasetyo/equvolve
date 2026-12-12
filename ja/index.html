@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja" data-page-locale="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- The title, description, canonical address, links to each
+       language's page, and the language parts of the link preview.
+       Made by scripts/build-pages.js (npm run pages): edit the messages
+       in locales/, not this region. -->
+  <!-- page-head -->
+  <title>EquVolve：ブラウザーで記号回帰（遺伝的プログラミング）</title>
+  <meta name="description" content="数式が進化する様子を見てみましょう。遺伝的プログラミングによる記号回帰を、ブラウザーだけで。インストールもサーバーも不要です。">
+  <link rel="canonical" href="https://bowo-prasetyo.github.io/equvolve/ja/">
+  <link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/equvolve/en/">
+  <link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/equvolve/id/">
+  <link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/equvolve/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/equvolve/">
+  <meta property="og:title" content="EquVolve：ブラウザーで記号回帰（遺伝的プログラミング）">
+  <meta property="og:description" content="数式が進化する様子を見てみましょう。遺伝的プログラミングによる記号回帰を、ブラウザーだけで。インストールもサーバーも不要です。">
+  <meta property="og:url" content="https://bowo-prasetyo.github.io/equvolve/ja/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:image:alt" content="EquVolve のロゴと「Watch equations evolve」の文字。琥珀色の曲線が水色のデータ点に当てはまっているグラフ">
+  <!-- /page-head -->
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#111111">
+
+  <!-- The card chat apps and social sites show for a link to the live demo:
+       the same image as the repository's social preview. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EquVolve">
+  <meta property="og:image" content="https://bowo-prasetyo.github.io/equvolve/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Apply a theme picked with the toggle before the first paint, so the
+       page never flashes the other theme. "auto" follows the device.
+       The js class hides the parts of the static introduction that are
+       only for crawlers and visitors without JavaScript. -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var theme = localStorage.getItem('equvolve-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  </script>
+
+  <!-- Pinned versions: an unpinned major release could break the live demo.
+       The integrity hashes (checked against the npm packages) make the
+       browser refuse a file that differs from the published one. When
+       you change a version, update its hash; see docs/DEVELOPMENT.md. -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"
+          integrity="sha384-W/1Fp/LgAYO/oTn9Gs+PbeWuMuq1eQCnUMPCeg8POmMYchhzxctjEqtbiCIxDOON"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue-router@4.5.0/dist/vue-router.global.prod.js"
+          integrity="sha384-fKhZ7XFlx1XxZ69zuElETNwLMIEVbnq6fLGrT0qMuLVEtFnTTQUeQZETOSFgDJa0"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.4/marked.min.js"
+          integrity="sha384-2NndlFAl0twi2nmu3w9mixodZFiN2fbxlakcYJF86bn1JeS1VB87/XqA7cqymzS+"
+          crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- What crawlers and link previews that do not run JavaScript see, and
+     what shows until the app starts (app.js then removes it). Made by
+     scripts/build-pages.js (npm run pages). -->
+<!-- page-intro -->
+<div id="static-intro" class="container static-intro">
+  <header class="page-header">
+    <h1 class="brand"><img src="../assets/logo-mark.svg" alt="" class="brand-mark"> <span translate="no">Equ<span class="brand-accent">Volve</span></span></h1>
+    <p class="tagline">データを説明する数式を、ブラウザーの中だけでリアルタイムに進化させます。</p>
+  </header>
+  <p class="static-only">数式が進化する様子を見てみましょう。遺伝的プログラミングによる記号回帰を、ブラウザーだけで。インストールもサーバーも不要です。</p>
+  <noscript><p>EquVolve はブラウザーの中で動き、JavaScript が必要です。JavaScript を有効にしてご利用ください。</p></noscript>
+  <p class="static-only">ほかの言語：<a href="../en/" hreflang="en" lang="en">English</a> · <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></p>
+</div>
+<!-- /page-intro -->
+
+<!-- v-cloak hides the raw {{ }} templates until Vue has filled them in. -->
+<div id="app" v-cloak>
+  <nav>
+    <router-link to="/">{{ $t('nav.home') }}</router-link>
+    <router-link to="/about">{{ $t('nav.about') }}</router-link>
+    <span class="nav-end">
+      <select
+        class="language-select small"
+        :aria-label="$t('nav.language')"
+        :value="language"
+        @change="setLanguage($event.target.value)"
+      >
+        <option v-for="l in languages" :key="l.code" :value="l.code" :lang="l.code" translate="no">{{ l.name }}</option>
+      </select>
+      <button type="button" class="theme-toggle small" :title="themeTitle" :aria-label="themeTitle" @click="cycleTheme">{{ themeLabel }}</button>
+    </span>
+  </nav>
+
+  <router-view></router-view>
+</div>
+
+<script src="../i18n.js"></script>
+<script src="../shared.js"></script>
+<script src="../app.js"></script>
+
+</body>
+</html>

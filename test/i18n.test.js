@@ -107,6 +107,17 @@ test('the language comes from ?lang=, then storage, then the browser, then Engli
   assert.equal(I18n.negotiate({ languages: ['en-XA'] }), 'en');
 });
 
+test('a language\'s own page (ja/) wins over storage and the browser, but not ?lang=', () => {
+  assert.equal(I18n.negotiate({ page: 'ja', stored: 'id', languages: ['en-US'] }), 'ja');
+  assert.equal(I18n.negotiate({ query: 'en-XA', page: 'ja' }), 'en-XA', 'a translator can still try a language');
+  assert.equal(I18n.negotiate({ page: null, stored: 'id' }), 'id', 'the main page has no language of its own');
+
+  // every language but the test ones has a page, one folder down
+  assert.deepEqual(I18n.pageLocales(), ['en', 'id', 'ja']);
+  assert.equal(I18n.pageUrl('ja'), 'ja/');
+  assert.equal(I18n.pageUrl('en-XA'), null);
+});
+
 test('right-to-left languages are recognised for <html dir>', () => {
   assert.equal(I18n.direction('en'), 'ltr');
   assert.equal(I18n.direction('ar'), 'rtl');

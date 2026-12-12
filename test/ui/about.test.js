@@ -92,7 +92,7 @@ test('an in-page link scrolls to its section and stays on the About page', async
 
   // the app's own navigation still works afterwards
   await page.getByRole('link', { name: 'Home', exact: true }).click();
-  await page.locator('.page-header').waitFor();
+  await page.locator('#app .page-header').waitFor();
   assert.equal(page.url(), appUrl() + '#/');
 });
 

@@ -3,29 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EquVolve</title>
+  <!-- The title, description, canonical address, links to each
+       language's page, and the language parts of the link preview.
+       Made by scripts/build-pages.js (npm run pages): edit the messages
+       in locales/, not this region. -->
+  <!-- page-head -->
+  <title>EquVolve: symbolic regression in your browser</title>
+  <meta name="description" content="Watch equations evolve: symbolic regression with genetic programming, right in your browser. No install, no server.">
+  <link rel="canonical" href="https://bowo-prasetyo.github.io/equvolve/">
+  <link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/equvolve/en/">
+  <link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/equvolve/id/">
+  <link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/equvolve/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/equvolve/">
+  <meta property="og:title" content="EquVolve: symbolic regression in your browser">
+  <meta property="og:description" content="Watch equations evolve: symbolic regression with genetic programming, right in your browser. No install, no server.">
+  <meta property="og:url" content="https://bowo-prasetyo.github.io/equvolve/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image:alt" content="The EquVolve logo and the words Watch equations evolve, beside a chart where an amber curve fits cyan data points">
+  <!-- /page-head -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="Watch equations evolve: symbolic regression with genetic programming, right in your browser. No install, no server.">
 
   <!-- The card chat apps and social sites show for a link to the live demo:
        the same image as the repository's social preview. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EquVolve">
-  <meta property="og:title" content="EquVolve: watch equations evolve">
-  <meta property="og:description" content="Symbolic regression with genetic programming, right in your browser. No install, no server.">
-  <meta property="og:url" content="https://bowo-prasetyo.github.io/equvolve/">
   <meta property="og:image" content="https://bowo-prasetyo.github.io/equvolve/assets/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="The EquVolve logo and the words Watch equations evolve, beside a chart where an amber curve fits cyan data points">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Apply a theme picked with the toggle before the first paint, so the
-       page never flashes the other theme. "auto" follows the device. -->
+       page never flashes the other theme. "auto" follows the device.
+       The js class hides the parts of the static introduction that are
+       only for crawlers and visitors without JavaScript. -->
   <script>
+    document.documentElement.classList.add('js');
     try {
       var theme = localStorage.getItem('equvolve-theme');
       if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
@@ -50,7 +67,23 @@
 </head>
 <body>
 
-<div id="app">
+<!-- What crawlers and link previews that do not run JavaScript see, and
+     what shows until the app starts (app.js then removes it). Made by
+     scripts/build-pages.js (npm run pages). -->
+<!-- page-intro -->
+<div id="static-intro" class="container static-intro">
+  <header class="page-header">
+    <h1 class="brand"><img src="assets/logo-mark.svg" alt="" class="brand-mark"> <span translate="no">Equ<span class="brand-accent">Volve</span></span></h1>
+    <p class="tagline">Evolve a formula that explains your data, live and entirely in your browser.</p>
+  </header>
+  <p class="static-only">Watch equations evolve: symbolic regression with genetic programming, right in your browser. No install, no server.</p>
+  <noscript><p>EquVolve runs in your browser and needs JavaScript. Turn it on to use the app.</p></noscript>
+  <p class="static-only">Also available in: <a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="ja/" hreflang="ja" lang="ja">日本語</a></p>
+</div>
+<!-- /page-intro -->
+
+<!-- v-cloak hides the raw {{ }} templates until Vue has filled them in. -->
+<div id="app" v-cloak>
   <nav>
     <router-link to="/">{{ $t('nav.home') }}</router-link>
     <router-link to="/about">{{ $t('nav.about') }}</router-link>

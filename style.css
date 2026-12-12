@@ -888,3 +888,22 @@ input[type="file"] {
 :lang(ja) {
   word-break: auto-phrase;
 }
+
+/* ---------- before the app starts ---------- */
+
+/* v-cloak: the raw {{ }} templates stay hidden until Vue fills them in. */
+[v-cloak] {
+  display: none;
+}
+
+/* The static introduction made by scripts/build-pages.js shows until the
+   app starts and removes it: its header sits where the app's header will
+   be, below the top bar. The rest of it is for crawlers and visitors
+   without JavaScript. */
+.static-intro {
+  margin-top: 47px;
+}
+
+.js .static-only {
+  display: none;
+}

@@ -12,6 +12,12 @@
 
   "header.tagline": "Evolve a formula that explains your data, live and entirely in your browser.",
 
+  "meta.title": "EquVolve: symbolic regression in your browser",
+  "meta.description": "Watch equations evolve: symbolic regression with genetic programming, right in your browser. No install, no server.",
+  "meta.imageAlt": "The EquVolve logo and the words Watch equations evolve, beside a chart where an amber curve fits cyan data points",
+  "intro.noscript": "EquVolve runs in your browser and needs JavaScript. Turn it on to use the app.",
+  "intro.languages": "Also available in:",
+
   "restore.title": "Continue where you left off?",
   "restore.body": "Your last run is saved in this browser: {summary}. It comes back paused, with its results.",
   "restore.restore": "Restore run",

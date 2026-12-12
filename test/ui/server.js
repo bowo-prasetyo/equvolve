@@ -21,7 +21,8 @@ const TYPES = {
 function startServer() {
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const file = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+    // a folder's index.html, as GitHub Pages serves it: / and /ja/
+    const file = path.join(ROOT, urlPath.endsWith('/') ? urlPath + 'index.html' : urlPath);
 
     if (!file.startsWith(ROOT + path.sep)) {
       res.writeHead(403).end();
